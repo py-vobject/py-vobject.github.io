@@ -339,6 +339,44 @@ When dealing with multi-value properties, the getting and setting of values happ
 <hr>
 
 <h3>
+  <a id="2026-11-29" class="anchor" href="#2026-11-29" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>29 November 2026</h3>
+<p><strong>vobject 0.9.10</strong> released (<a href="https://github.com/py-vobject/vobject/releases/tag/v0.9.10">view</a>).</p>
+
+<p>To install, use <code>pip install vobject</code>, or download the
+  archive and untar, run <code>python setup.py install</code>. Tests can be run via
+  <code>python tests.py</code>. <a href="https://pypi.org/project/python-dateutil/">dateutil</a>, <a href="https://pypi.org/project/pytz/">pytz</a>,
+ and <a href="https://pypi.org/project/six">six</a> are
+  required. Python 2.7 or higher is required.</p>
+
+<h5>
+  <a id="release-notes" class="anchor" href="#release-notes" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+
+<ul>
+  <li>Security: limit the nesting of BEGIN/END blocks (default 100,
+  set with `readComponents(..., max_nesting=N)`), so deeply nested input
+  raises `ParseError` rather than crashing.</li>
+  <li>Support RDATE values with `VALUE=PERIOD`, including expanding them in
+  `getrruleset()` (#130).</li>
+  <li>Use the `key` of `zoneinfo` timezones as the TZID, rather than the
+  ambiguous abbreviation (e.g. IST) (#117).</li>
+  <li>Allow a VTIMEZONE with no STANDARD or DAYLIGHT observances, as written
+  by some clients, rather than failing to parse the whole calendar (#150).
+  <li>Include singleton parameters in `repr()`, `str()`, `prettyPrint()`,
+  attribute access and serialization (#126).</li>
+  <li>Fix parsing of folded quoted-printable lines that serialize to
+  whitespace-only lines (#123).</li>
+  <li>Fix line numbers reported in parse errors, and parse a final line with
+  no line terminator correctly (#142).</li>
+  <li>Fix `NameError` for `newFromBehavior` (#77).</li>
+  <li>Give `TimezoneComponent.prettyPrint()` the same default arguments as
+  the base class (#67).</li>
+  <li>Improve the log message for an unknown timezone (#118).</li>
+  <li>Packaging: fix an import error for `VERSION` in some source builds
+  (#121), include the `*.vcf` test files in the sdist, and rename the
+  license file so it's recognized (#127).</li>
+</ul>
+
+<h3>
   <a id="2024-12-16" class="anchor" href="#2024-12-16" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>16 December 2024</h3>
 <p><strong>vobject 0.9.9</strong> released (<a href="https://github.com/py-vobject/vobject/releases/tag/v0.9.9">view</a>).</p>
 
