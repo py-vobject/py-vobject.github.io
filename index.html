@@ -339,6 +339,52 @@ When dealing with multi-value properties, the getting and setting of values happ
 <hr>
 
 <h3>
+  <a id="2026-12-07" class="anchor" href="#2026-12-07" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>7 December 2026</h3>
+<p><strong>vobject 0.9.11</strong> released (<a href="https://github.com/py-vobject/vobject/releases/tag/v0.9.11">view</a>).</p>
+
+<p>To install, use <code>pip install vobject</code>, or download the
+  archive and untar, run <code>python setup.py install</code>. Tests can be run via
+  <code>python tests.py</code>. <a href="https://pypi.org/project/python-dateutil/">dateutil</a>, <a href="https://pypi.org/project/pytz/">pytz</a>, <a href="https://pypi.org/project/six">six</a>, and <tt>tzdata</tt> are
+  required. This release works with Python 2.7 or higher, tested on 2.7, and 3.8 to 3.15.</p>
+
+<h5>
+  <a id="release-notes" class="anchor" href="#release-notes-0-9-11" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+
+<ul>
+  <li>Fix vCard BASE64 and 8BIT/7BIT ENCODING handling (#176, #48)
+  <li>Fix generated VTIMEZONEs for their VEVENT's years (#157)
+  <li>Fix folded line lengths by counting octets, not characters (#152)
+  <li>Fix handling of commas in single-valued TEXT properties (#55)
+  <li>Fix handling of commas in non-TEXT VALUEs (#169)
+  <li>Fix quadratic-time parsing of quoted-printable folded lines (#158)
+  <li>Fix exception for DATE-valued RDATE and EXDATE with DATE-TIME valued DTSTART (#68)
+  <li>Fix serialization for binary streams with line folding or QUOPRI (#84)
+  <li>Fix handling of commas in ORG names (#55,  Kozea/Radicale#1558)
+  <li>Fix handling of line breaks in parameter values (#205)
+  <li>Fix vCard NICKNAME values with several names (<tt>NICKNAME:Johnny,JQP</tt>) so they are serialized correctly (#217).
+    <ul>
+      <li>NOTE: a nickname containing an escaped comma (<tt>NICKNAME:so\,what</tt>) is now <b>written as two names</b>; this will be fixed in the 1.0.0 release
+    </ul>
+  <li>Fix empty parameter values (<tt>CN=</tt>) being written as invalid bare parameters (<tt>;CN;</tt>), and an empty <tt>TZID=</tt> being read as a time zone named "TZID" (#226)
+  <li>Fix mixed TZ-aware and floating/naive DTSTART, RDATE, and EXDATE values in RRULEs (#224)
+  <li>Include every RDATE PERIOD's instance in RRULE recurrence sets (#220)
+  <li>Preserve seconds in iCalendar timezone offsets (#223)
+  <li>Fix generated UIDs to use UUIDs (RFC 7986 s5.3), to avoid leaking the hostname in exported calendars (#232)
+  <li>Fix recurring events getting wrong UTC offset after DST change, and VTIMEZONEs being ignored, after parsing a TZID but no matching VTIMEZONE (#154, #231, Kozea/Radicale#2413).
+    <ul>
+      <li>NOTE: A TZID with no VTIMEZONE is now resolved with <tt>zoneinfo</tt> (or <tt>dateutil</tt> on Python 2.7) instead of <tt>pytz</tt>, so those values have <tt>ZoneInfo</tt>/<tt>dateutil</tt> time zones: <b>you can no-longer call <tt>pytz</tt>-only methods such as <tt>localize()</tt> or <tt>normalize()</tt> on them</b>
+    </ul>
+  <li>Fix the parameter parsing taking exponential time on malformed lines  (#149)
+  <li>Fix handling of leap seconds in DATE-TIME, as per RFC 5545 3.3.12 (#241)
+  <li><b>New dependency: <tt>tzdata</tt></b> on Python 3.9+ so time zones are found on systems without a time zone database (Windows, slim
+  containers).
+</ul>
+
+Thanks to contributors  Brian Willows (#149), Greg Helding (#155, #157), Caleb Eggensperger (#225), Janik Besendorf (#220, #223, #232), KBS (#224), Mradul Singh (#153), Laurent Pinchart (#128), KainanP (#182), Roman Claudiu (#151), and David Auer (#48, via #176).
+
+
+
+<h3>
   <a id="2026-11-29" class="anchor" href="#2026-11-29" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>29 November 2026</h3>
 <p><strong>vobject 0.9.10</strong> released (<a href="https://github.com/py-vobject/vobject/releases/tag/v0.9.10">view</a>).</p>
 
@@ -349,7 +395,7 @@ When dealing with multi-value properties, the getting and setting of values happ
   required. Python 2.7 or higher is required.</p>
 
 <h5>
-  <a id="release-notes" class="anchor" href="#release-notes" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+  <a id="release-notes" class="anchor" href="#release-notes-0-9-10" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
 
 <ul>
   <li>Security: limit the nesting of BEGIN/END blocks (default 100,
@@ -387,7 +433,7 @@ When dealing with multi-value properties, the getting and setting of values happ
   required. Python 2.7 or higher is required.</p>
 
 <h5>
-  <a id="release-notes" class="anchor" href="#release-notes" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+  <a id="release-notes" class="anchor" href="#release-notes-0-9-9" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
 
 <ul>
   <li>Added product version to PRODID tag in iCalendar headers
@@ -405,7 +451,7 @@ When dealing with multi-value properties, the getting and setting of values happ
   required. Python 2.7 or higher is required.</p>
 
 <h5>
-  <a id="release-notes" class="anchor" href="#release-notes" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+  <a id="release-notes" class="anchor" href="#release-notes-0-9-8" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
 
 <ul>
   <li>Accumulated bug fixes
@@ -424,7 +470,7 @@ When dealing with multi-value properties, the getting and setting of values happ
   required. Python 2.7 or higher is required.</p>
 
 <h5>
-  <a id="release-notes" class="anchor" href="#release-notes" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+  <a id="release-notes" class="anchor" href="#release-notes-0-9-7" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
 
 <ul>
   <li>New repository: https://github.com/py-vobject/vobject
@@ -444,7 +490,7 @@ When dealing with multi-value properties, the getting and setting of values happ
 <p>To install, use <code>pip install vobject</code>, or download the archive and untar, run python setup.py install. Tests can be run via python setup.py test. <a href="https://pypi.org/project/python-dateutil/">dateutil</a> and <a href="https://pypi.org/project/six">six</a> are required. Python 2.7 or higher is required.</p>
 
 <h5>
-<a id="release-notes" class="anchor" href="#release-notes" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+<a id="release-notes" class="anchor" href="#release-notes-0-9-6" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
 
 <ul>
 <li>  Correctly order calendar properties before calendar components</li>
@@ -468,7 +514,7 @@ When dealing with multi-value properties, the getting and setting of values happ
 <p>To install, use <code>pip install vobject</code>, or download the archive and untar, run python setup.py install. Tests can be run via python setup.py test. <a href="https://pypi.python.org/pypi/python-dateutil/">dateutil</a> and <a href="https://pypi.python.org/pypi/six">six</a> are required. Python 2.7 or higher is required.</p>
 
 <h5>
-<a id="release-notes" class="anchor" href="#release-notes" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+<a id="release-notes" class="anchor" href="#release-notes-0-9-5" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
 
 <ul>
 <li>  Make ics_diff.py work with Python 3</li>
@@ -490,7 +536,7 @@ When dealing with multi-value properties, the getting and setting of values happ
 <p>To install, use <code>pip install vobject</code>, or download the archive and untar, run python setup.py install. Tests can be run via python setup.py test. <a href="https://pypi.python.org/pypi/python-dateutil/">dateutil</a> and <a href="https://pypi.python.org/pypi/six">six</a> are required. Python 2.7 or higher is required.</p>
 
 <h5>
-<a id="release-notes" class="anchor" href="#release-notes" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+<a id="release-notes" class="anchor" href="#release-notes-0-9-4-1" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
 
 <ul>
 <li>  Pickling/deepcopy hotfix</li>
@@ -506,7 +552,7 @@ When dealing with multi-value properties, the getting and setting of values happ
 <p>To install, use <code>pip install vobject</code>, or download the archive and untar, run python setup.py install. Tests can be run via python setup.py test. <a href="https://pypi.python.org/pypi/python-dateutil/">dateutil</a> and <a href="https://pypi.python.org/pypi/six">six</a> are required. Python 2.7 or higher is required.</p>
 
 <h5>
-<a id="release-notes" class="anchor" href="#release-notes" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+<a id="release-notes" class="anchor" href="#release-notes-0-9-4" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
 
 <ul>
 <li>  Improved PEP8 compliance</li>
@@ -525,7 +571,7 @@ When dealing with multi-value properties, the getting and setting of values happ
 <p>To install, use <code>pip install vobject</code>, or download the archive and untar, run python setup.py install. Tests can be run via python setup.py test. <a href="https://pypi.python.org/pypi/python-dateutil/">dateutil</a> and <a href="https://pypi.python.org/pypi/six">six</a> are required. Python 2.7 or higher is required.</p>
 
 <h5>
-<a id="release-notes" class="anchor" href="#release-notes" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+<a id="release-notes" class="anchor" href="#release-notes-0-9-3" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
 
 <ul>
 <li>  Fixed use of doc in setup.py for -OO mode</li>
