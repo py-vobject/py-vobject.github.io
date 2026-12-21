@@ -339,6 +339,50 @@ When dealing with multi-value properties, the getting and setting of values happ
 <hr>
 
 <h3>
+  <a id="2026-12-21" class="anchor" href="#2026-12-21" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>21 December 2026</h3>
+<p><strong>vobject 0.9.13</strong> released (<a href="https://github.com/py-vobject/vobject/releases/tag/v0.9.13">view</a>).</p>
+
+<p>To install, use <code>pip install vobject</code>, or download the
+  archive and untar, run <code>python setup.py install</code>. Tests can be run via
+  <code>python tests.py</code>. <a href="https://pypi.org/project/python-dateutil/">dateutil</a>, <a href="https://pypi.org/project/pytz/">pytz</a>, <a href="https://pypi.org/project/six">six</a>, and <tt>tzdata</tt> are
+  required. This release works with Python 2.7 or higher, tested on 2.7, and 3.8 to 3.15.</p>
+
+<h5>
+  <a id="release-notes" class="anchor" href="#release-notes-0-9-13" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+
+<ul>
+  <li>Keep a trailing lone backslash in TEXT values (#257)
+  <li>Write ordinal BYDAY values when setting an rruleset (#258)
+  <li>Reject line break in a name during serialize() (#264)
+  <li>Ignore empty RDATE or EXDATE when expanding recurrences (#264)
+  <li>Keep BYHOUR, BYMINUTE and BYSECOND when setting an rruleset (#270)
+  <li>Don't check a rule against the current time when reading its UNTIL (#271)
+  <li>Give a TZID its canonical name on case-insensitive file systems (#273)
+</ul>
+
+Thanks to contributors @bardrop, @besendorf, @codemaster844, and @marco8154
+
+
+<h3>
+  <a id="2026-12-08" class="anchor" href="#2026-12-08" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>8 December 2026</h3>
+<p><strong>vobject 0.9.12</strong> released (<a href="https://github.com/py-vobject/vobject/releases/tag/v0.9.12">view</a>).</p>
+
+<p>To install, use <code>pip install vobject</code>, or download the
+  archive and untar, run <code>python setup.py install</code>. Tests can be run via
+  <code>python tests.py</code>. <a href="https://pypi.org/project/python-dateutil/">dateutil</a>, <a href="https://pypi.org/project/pytz/">pytz</a>, <a href="https://pypi.org/project/six">six</a>, and <tt>tzdata</tt> are
+  required. This release works with Python 2.7 or higher, tested on 2.7, and 3.8 to 3.15.</p>
+
+<h5>
+  <a id="release-notes" class="anchor" href="#release-notes-0-9-12" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+
+<ul>
+  <li>Fix a VTIMEZONE observance with several dates on one RDATE line raising ParseError, a regression in 0.9.11. Before 0.9.11 only the first date was used, silently giving wrong UTC offsets. (#244, #246)
+</ul>
+
+Thanks to Mario Mastrorilli for the report and fix
+
+
+<h3>
   <a id="2026-12-07" class="anchor" href="#2026-12-07" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>7 December 2026</h3>
 <p><strong>vobject 0.9.11</strong> released (<a href="https://github.com/py-vobject/vobject/releases/tag/v0.9.11">view</a>).</p>
 
