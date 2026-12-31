@@ -339,6 +339,33 @@ When dealing with multi-value properties, the getting and setting of values happ
 <hr>
 
 <h3>
+  <a id="2026-12-31" class="anchor" href="#2026-12-31" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>31 December 2026</h3>
+<p><strong>vobject 0.9.14</strong> released (<a href="https://github.com/py-vobject/vobject/releases/tag/v0.9.14">view</a>).</p>
+
+<p>To install, use <code>pip install vobject</code>, or download the
+  archive and untar, run <code>python setup.py install</code>. Tests can be run via
+  <code>python tests.py</code>. <a href="https://pypi.org/project/python-dateutil/">dateutil</a>, <a href="https://pypi.org/project/pytz/">pytz</a>, <a href="https://pypi.org/project/six">six</a>, and <tt>tzdata</tt> are
+  required. This release works with Python 2.7 or higher, tested on 2.7, and 3.8 to 3.15.</p>
+
+<h5>
+  <a id="release-notes" class="anchor" href="#release-notes-0-9-14" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Release Notes</h5>
+
+<ul>
+  <li><b>This is a security release. Please upgrade if you parse calendars from untrusted sources.</b>
+
+  <li>Security: a small VTIMEZONE could use unbounded time and memory, with an RRULE describing an enormous number of time zone changes, such as FREQ=SECONDLY (GHSA-9vw5-j9fw-qhfq)
+
+  <li>Changes in behaviour:
+<ul>
+  <li>Reading a VTIMEZONE raises ParseError unless each RRULE is yearly, with at most one change a year and an INTERVAL of 1 to 10. Rules that can never match, and more than 1000 rules in one VTIMEZONE, are also refused. All rules in the Olsen time zone database are accepted. Please report any real calendar that is refused.
+  <li>getrruleset() raises ValueError for a rule with an INTERVAL below 1, or whose BYMONTH and BYMONTHDAY never occur together, such as 30 February. Other event rules can still take long to expand, or never end (getrruleset has no limiter, potential DoS #133)
+</ul>
+</ul>
+
+Thanks to F1Security Team HLML (@HLMLSAMDO) and @Yashsingh831 for reporting this problem.
+
+
+<h3>
   <a id="2026-12-21" class="anchor" href="#2026-12-21" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>21 December 2026</h3>
 <p><strong>vobject 0.9.13</strong> released (<a href="https://github.com/py-vobject/vobject/releases/tag/v0.9.13">view</a>).</p>
 
